@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NutriPlan - Your Wellness Journey</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+    <!-- Splash Screen / Loader -->
+    <div class="splash-screen" id="splashScreen">
+        <div class="splash-content">
+            <div class="splash-logo">
+                <i class="fas fa-leaf"></i>
+            </div>
+            <h1 class="splash-title">NutriPlan</h1>
+            <p class="splash-text">Loading your wellness journey...</p>
+            <div class="splash-dots">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </div>
+
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <div class="logo-icon">
+                        <i class="fas fa-utensils"></i>
+                    </div>
+                    <div class="logo-text">
+                        <span class="logo-name">NutriPlan</span>
+                        <span class="logo-tagline">Your Wellness Journey</span>
+                    </div>
+                </div>
+            </div>
+
+            <nav class="sidebar-nav">
+                <span class="nav-label">MAIN MENU</span>
+                <a href="#/" class="nav-item active" data-page="home">
+                    <i class="fas fa-utensils"></i>
+                    <span>Meals & Recipes</span>
+                </a>
+                <a href="#/scanner" class="nav-item" data-page="scanner">
+                    <i class="fas fa-barcode"></i>
+                    <span>Product Scanner</span>
+                </a>
+                <a href="#/foodlog" class="nav-item" data-page="foodlog">
+                    <i class="fas fa-clipboard-list"></i>
+                    <span>Food Log</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="user-profile">
+                    <img src="https://ui-avatars.com/api/?name=User&background=10b981&color=fff" alt="User" class="user-avatar">
+                    <div class="user-info">
+                        <span class="user-name">Guest User</span>
+                        <span class="user-role">Free Member</span>
+                    </div>
+                    <button class="user-menu-btn"><i class="fas fa-chevron-down"></i></button>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Home Page - Meals & Recipes -->
+            <section id="homePage" class="page active">
+                <header class="page-header">
+                    <h1>Meals & Recipes</h1>
+                    <p>Discover delicious and nutritious recipes tailored for you</p>
+                </header>
+
+                <!-- Search Bar -->
+                <div class="search-container">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="searchMeals" placeholder="Search recipes by name, ingredient, or cuisine...">
+                </div>
+
+                <!-- Areas Filter -->
+                <div class="areas-filter" id="areasFilter">
+                    <button class="area-chip active" data-area="">All Cuisines</button>
+                    <!-- Areas will be loaded dynamically -->
+                </div>
+
+                <!-- Categories Section -->
+                <div class="categories-section">
+                    <div class="section-header">
+                        <div>
+                            <h2>Browse by Meal Type</h2>
+                            <p>Find the perfect recipe for any time of day</p>
+                        </div>
+                        <button class="view-all-btn" id="viewAllCategories">View All <i class="fas fa-chevron-right"></i></button>
+                    </div>
+                    <div class="categories-grid" id="categoriesGrid">
+                        <!-- Categories will be loaded dynamically -->
+                    </div>
+                </div>
+
+                <!-- Recipes Section -->
+                <div class="recipes-section">
+                    <div class="section-header">
+                        <div>
+                            <h2>All Recipes</h2>
+                            <p id="recipesCount">Showing 25 recipes</p>
+                        </div>
+                        <div class="view-toggle">
+                            <button class="view-btn active" data-view="grid"><i class="fas fa-th"></i></button>
+                            <button class="view-btn" data-view="list"><i class="fas fa-list"></i></button>
+                        </div>
+                    </div>
+                    <div class="recipes-grid" id="recipesGrid">
+                        <!-- Recipes will be loaded dynamically -->
+                    </div>
+                    <div class="loading" id="homeLoading">
+                        <div class="spinner"></div>
+                        <p>Loading recipes...</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Meal Details Page -->
+            <section id="mealDetailsPage" class="page">
+                <header class="page-header">
+                    <h1>Recipe Details</h1>
+                    <p>View full recipe information and nutrition facts</p>
+                </header>
+                
+                <button class="btn-back" id="backToHome">
+                    <i class="fas fa-arrow-left"></i> Back to Recipes
+                </button>
+                
+                <div class="meal-details-container" id="mealDetailsContainer">
+                    <!-- Meal details will be loaded here -->
+                </div>
+            </section>
+
+            <!-- Food Log Page -->
+            <section id="foodlogPage" class="page">
+                <header class="page-header">
+                    <h1>Food Log</h1>
+                    <p>Track your daily nutrition and food intake</p>
+                </header>
+
+                <!-- Daily Food Log Hero -->
+                <div class="foodlog-hero">
+                    <div class="foodlog-hero-content">
+                        <div class="hero-left">
+                            <i class="fas fa-clipboard-list"></i>
+                            <div>
+                                <h2>Daily Food Log</h2>
+                                <p>Track and monitor your daily nutrition intake</p>
+                            </div>
+                        </div>
+                        <div class="hero-right">
+                            <span class="today-label">Today</span>
+                            <span class="today-date" id="todayDate">Saturday, Jan 17</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Today's Nutrition Card -->
+                <div class="todays-nutrition-card">
+                    <div class="card-header-icon">
+                        <i class="fas fa-fire-alt"></i>
+                        <h3>Today's Nutrition</h3>
+                    </div>
+                    
+                    <div class="nutrition-bars-grid">
+                        <div class="nutrition-bar-item">
+                            <div class="bar-header">
+                                <span class="bar-label">Calories</span>
+                                <span class="bar-percent" id="caloriesPercent">0%</span>
+                            </div>
+                            <div class="bar-track calories-track">
+                                <div class="bar-fill" id="caloriesBar"></div>
+                            </div>
+                            <div class="bar-values">
+                                <span class="bar-current" id="totalCalories">0 kcal</span>
+                                <span class="bar-goal">/ <span id="caloriesGoal">2000</span> kcal</span>
+                            </div>
+                        </div>
+                        
+                        <div class="nutrition-bar-item">
+                            <div class="bar-header">
+                                <span class="bar-label">Protein</span>
+                                <span class="bar-percent" id="proteinPercent">0%</span>
+                            </div>
+                            <div class="bar-track protein-track">
+                                <div class="bar-fill" id="proteinBar"></div>
+                            </div>
+                            <div class="bar-values">
+                                <span class="bar-current protein-color" id="totalProtein">0 g</span>
+                                <span class="bar-goal">/ <span id="proteinGoal">50</span> g</span>
+                            </div>
+                        </div>
+                        
+                        <div class="nutrition-bar-item">
+                            <div class="bar-header">
+                                <span class="bar-label">Carbs</span>
+                                <span class="bar-percent" id="carbsPercent">0%</span>
+                            </div>
+                            <div class="bar-track carbs-track">
+                                <div class="bar-fill" id="carbsBar"></div>
+                            </div>
+                            <div class="bar-values">
+                                <span class="bar-current carbs-color" id="totalCarbs">0 g</span>
+                                <span class="bar-goal">/ <span id="carbsGoal">250</span> g</span>
+                            </div>
+                        </div>
+                        
+                        <div class="nutrition-bar-item">
+                            <div class="bar-header">
+                                <span class="bar-label">Fat</span>
+                                <span class="bar-percent" id="fatsPercent">0%</span>
+                            </div>
+                            <div class="bar-track fats-track">
+                                <div class="bar-fill" id="fatsBar"></div>
+                            </div>
+                            <div class="bar-values">
+                                <span class="bar-current fats-color" id="totalFats">0 g</span>
+                                <span class="bar-goal">/ <span id="fatsGoal">65</span> g</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Logged Items Section -->
+                <div class="logged-items-section" id="loggedItemsSection">
+                    <div class="logged-header">
+                        <h3>Logged Items (<span id="loggedCount">0</span>)</h3>
+                        <button class="btn-clear-all" id="clearAllBtn">
+                            <i class="fas fa-trash"></i> Clear All
+                        </button>
+                    </div>
+                    
+                    <div class="logged-items-list" id="loggedMealsList">
+                        <!-- Logged items will be rendered here -->
+                    </div>
+                    
+                    <!-- Empty State -->
+                    <div class="foodlog-empty-state" id="foodlogEmptyState">
+                        <i class="fas fa-utensils"></i>
+                        <h4>No food logged today</h4>
+                        <p>Start tracking your nutrition by logging meals or scanning products</p>
+                        <div class="empty-state-actions">
+                            <a href="#/" class="btn-primary"><i class="fas fa-plus"></i> Browse Recipes</a>
+                            <a href="#/scanner" class="btn-secondary"><i class="fas fa-barcode"></i> Scan Product</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Weekly Overview -->
+                <div class="weekly-overview-card">
+                    <div class="card-header-icon">
+                        <i class="fas fa-calendar-alt"></i>
+                        <h3>Weekly Overview</h3>
+                    </div>
+                    <div class="weekly-calendar" id="weeklyCalendar">
+                        <!-- Days will be rendered by JS -->
+                    </div>
+                </div>
+
+                <!-- Stats Cards -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon green">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <div class="stat-info">
+                            <span class="stat-label">Weekly Average</span>
+                            <span class="stat-value" id="weeklyAverage">0 kcal</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon blue">
+                            <i class="fas fa-utensils"></i>
+                        </div>
+                        <div class="stat-info">
+                            <span class="stat-label">Total Items This Week</span>
+                            <span class="stat-value" id="totalItemsWeek">0 items</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon purple">
+                            <i class="fas fa-bullseye"></i>
+                        </div>
+                        <div class="stat-info">
+                            <span class="stat-label">Days On Goal</span>
+                            <span class="stat-value" id="daysOnGoal">0 / 7</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Product Scanner Page -->
+            <section id="scannerPage" class="page">
+                <header class="page-header">
+                    <h1>Product Scanner</h1>
+                    <p>Search packaged foods by name or barcode</p>
+                </header>
+
+                <!-- Search Hero Section -->
+                <div class="scanner-hero">
+                    <div class="scanner-hero-content">
+                        <h2><i class="fas fa-barcode"></i> Product Search & Barcode Scanner</h2>
+                        <p>Search for packaged food products to view nutrition information</p>
+                        
+                        <div class="search-inputs">
+                            <div class="search-row">
+                                <div class="search-input-wrapper">
+                                    <i class="fas fa-search"></i>
+                                    <input type="text" id="productSearch" placeholder="Search by product name (e.g., Cheerios, Nutella, Coca-Cola...)">
+                                </div>
+                                <button class="btn-search" id="searchProduct">Search</button>
+                            </div>
+                            
+                            <div class="search-divider">
+                                <span>or</span>
+                            </div>
+                            
+                            <div class="search-row">
+                                <div class="search-input-wrapper barcode">
+                                    <i class="fas fa-barcode"></i>
+                                    <input type="text" id="barcodeSearch" placeholder="Enter barcode number (e.g., 7613034626844)">
+                                </div>
+                                <button class="btn-lookup" id="lookupBarcode">
+                                    <i class="fas fa-search"></i> Lookup
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Filters -->
+                <div class="scanner-filters">
+                    <div class="nutri-score-filter">
+                        <span>Filter by Nutri-Score:</span>
+                        <div class="nutri-score-buttons">
+                            <button class="nutri-btn active" data-score="">All</button>
+                            <button class="nutri-btn score-a" data-score="a">A</button>
+                            <button class="nutri-btn score-b" data-score="b">B</button>
+                            <button class="nutri-btn score-c" data-score="c">C</button>
+                            <button class="nutri-btn score-d" data-score="d">D</button>
+                            <button class="nutri-btn score-e" data-score="e">E</button>
+                        </div>
+                    </div>
+
+                    <div class="category-filter">
+                        <h3>Browse by Category</h3>
+                        <div class="category-buttons" id="productCategories">
+                            <button class="category-btn cereals" data-category="cereals">
+                                <i class="fas fa-bowl-rice"></i> Breakfast Cereals
+                            </button>
+                            <button class="category-btn beverages" data-category="beverages">
+                                <i class="fas fa-glass-water"></i> Beverages
+                            </button>
+                            <button class="category-btn snacks" data-category="snacks">
+                                <i class="fas fa-cookie"></i> Snacks
+                            </button>
+                            <button class="category-btn dairy" data-category="dairy">
+                                <i class="fas fa-cheese"></i> Dairy Products
+                            </button>
+                            <button class="category-btn fruits" data-category="fruits">
+                                <i class="fas fa-apple-whole"></i> Fruits
+                            </button>
+                            <button class="category-btn vegetables" data-category="vegetables">
+                                <i class="fas fa-carrot"></i> Vegetables
+                            </button>
+                            <button class="category-btn breads" data-category="breads">
+                                <i class="fas fa-bread-slice"></i> Breads
+                            </button>
+                            <button class="category-btn meats" data-category="meats">
+                                <i class="fas fa-drumstick-bite"></i> Meats
+                            </button>
+                            <button class="category-btn frozen" data-category="frozen-foods">
+                                <i class="fas fa-snowflake"></i> Frozen Foods
+                            </button>
+                            <button class="category-btn sauces" data-category="sauces">
+                                <i class="fas fa-bottle-droplet"></i> Sauces & Condiments
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Results Count -->
+                <div class="results-header" id="resultsHeader" style="display: none;">
+                    <p id="resultsCount">Found 0 products</p>
+                </div>
+
+                <!-- Products Results -->
+                <div class="products-grid" id="productsResults">
+                    <!-- Products will be loaded here -->
+                </div>
+                
+                <div class="loading hidden" id="scannerLoading">
+                    <div class="spinner"></div>
+                    <p>Searching products...</p>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">
+        <i class="fas fa-check-circle"></i>
+        <span id="toastMessage">Success!</span>
+    </div>
+
+    <!-- Log Meal Modal -->
+    <div class="modal-overlay" id="logMealModal">
+        <div class="modal-content log-meal-modal">
+            <div class="modal-header">
+                <img src="" alt="" class="modal-meal-image" id="modalMealImage">
+                <div class="modal-meal-info">
+                    <h3 id="modalMealName">Log This Meal</h3>
+                    <p id="modalMealCategory">Meal</p>
+                </div>
+            </div>
+            
+            <div class="servings-section">
+                <label>Number of Servings</label>
+                <div class="servings-control">
+                    <button class="servings-btn" id="decreaseServings">
+                        <i class="fas fa-minus"></i>
+                    </button>
+                    <input type="number" id="servingsInput" value="1" min="1" max="10">
+                    <button class="servings-btn" id="increaseServings">
+                        <i class="fas fa-plus"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div class="nutrition-preview">
+                <p>Estimated nutrition per serving:</p>
+                <div class="nutrition-preview-grid">
+                    <div class="preview-item">
+                        <span class="preview-value" id="previewCalories">0</span>
+                        <span class="preview-label">Calories</span>
+                    </div>
+                    <div class="preview-item">
+                        <span class="preview-value protein" id="previewProtein">0g</span>
+                        <span class="preview-label">Protein</span>
+                    </div>
+                    <div class="preview-item">
+                        <span class="preview-value carbs" id="previewCarbs">0g</span>
+                        <span class="preview-label">Carbs</span>
+                    </div>
+                    <div class="preview-item">
+                        <span class="preview-value fat" id="previewFat">0g</span>
+                        <span class="preview-label">Fat</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="modal-actions">
+                <button class="btn-cancel" id="cancelLogMeal">Cancel</button>
+                <button class="btn-confirm" id="confirmLogMeal">
+                    <i class="fas fa-bookmark"></i> Log Meal
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Modal -->
+    <div class="modal-overlay" id="successModal">
+        <div class="modal-content success-modal">
+            <div class="success-icon">
+                <i class="fas fa-check"></i>
+            </div>
+            <h2>Meal Logged!</h2>
+            <p id="successMessage">Your meal has been added to your daily log.</p>
+            <span class="calories-added" id="caloriesAdded">+0 calories</span>
+        </div>
+    </div>
+
+    <!-- Clear Log Confirmation Modal -->
+    <div class="modal-overlay" id="clearLogModal">
+        <div class="modal-content confirm-modal">
+            <div class="confirm-icon warning">
+                <i class="fas fa-exclamation"></i>
+            </div>
+            <h2>Clear Today's Log?</h2>
+            <p>This will remove all logged food items for today.</p>
+            <div class="confirm-actions">
+                <button class="btn-confirm-clear" id="confirmClearLog">Yes, clear it!</button>
+                <button class="btn-cancel-clear" id="cancelClearLog">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
